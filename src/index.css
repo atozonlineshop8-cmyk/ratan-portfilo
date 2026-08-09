@@ -1,0 +1,155 @@
+@import "tailwindcss";
+
+@layer base {
+  :root {
+    --color-bg-dark: #030002;
+    --color-bg-card: rgba(12, 4, 6, 0.75);
+    --color-red-glow: #ef4444;
+    --color-crimson: #dc2626;
+  }
+
+  body {
+    background-color: var(--color-bg-dark);
+    color: #f3f4f6;
+    font-family: system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, sans-serif;
+    overflow-x: hidden;
+  }
+
+  /* Custom Glowing Red Scrollbar */
+  ::-webkit-scrollbar {
+    width: 8px;
+  }
+  ::-webkit-scrollbar-track {
+    background: #030002;
+  }
+  ::-webkit-scrollbar-thumb {
+    background: #dc2626;
+    border-radius: 4px;
+    box-shadow: 0 0 10px rgba(239, 68, 68, 0.8);
+  }
+  ::-webkit-scrollbar-thumb:hover {
+    background: #ef4444;
+  }
+}
+
+/* Hide default cursor on desktop when fine mouse pointer is used */
+@media (pointer: fine) {
+  html, body, a, button, input, textarea, select, [role="button"], .cursor-pointer {
+    cursor: none !important;
+  }
+}
+
+/* Noise overlay */
+.bg-noise {
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noiseFilter'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.8' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noiseFilter)' opacity='0.035'/%3E%3C/svg%3E");
+}
+
+/* Luxury Aurora & Glow Utilities */
+.aurora-gradient {
+  background: radial-gradient(circle at 20% 20%, rgba(220, 38, 38, 0.25) 0%, transparent 40%),
+              radial-gradient(circle at 80% 60%, rgba(153, 27, 27, 0.2) 0%, transparent 45%),
+              radial-gradient(circle at 50% 90%, rgba(239, 68, 68, 0.15) 0%, transparent 50%);
+  filter: blur(60px);
+}
+
+.text-glow-red {
+  text-shadow: 0 0 15px rgba(239, 68, 68, 0.7), 0 0 30px rgba(220, 38, 38, 0.4);
+}
+
+.box-glow-red {
+  box-shadow: 0 0 25px rgba(239, 68, 68, 0.25), inset 0 0 15px rgba(239, 68, 68, 0.1);
+}
+
+.box-glow-red-lg {
+  box-shadow: 0 0 45px rgba(239, 68, 68, 0.4), inset 0 0 25px rgba(239, 68, 68, 0.15);
+}
+
+/* Rotating Gradient Border Animation */
+@keyframes rotate-gradient {
+  0% { transform: rotate(0deg); }
+  100% { transform: rotate(360deg); }
+}
+
+.animate-rotate-border {
+  animation: rotate-gradient 8s linear infinite;
+}
+
+/* Glassmorphism Panel */
+.glass-panel {
+  background: rgba(12, 4, 6, 0.85);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  border: 1px solid rgba(239, 68, 68, 0.2);
+  transform: translateZ(0);
+}
+
+.glass-panel-hover {
+  transition: all 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.glass-panel-hover:hover {
+  background: rgba(22, 6, 10, 0.88);
+  border-color: rgba(239, 68, 68, 0.6);
+  box-shadow: 0 20px 40px -15px rgba(239, 68, 68, 0.3);
+}
+
+/* Cyber Grid Pattern Background */
+.bg-cyber-grid {
+  background-size: 50px 50px;
+  background-image: 
+    linear-gradient(to right, rgba(220, 38, 38, 0.06) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(220, 38, 38, 0.06) 1px, transparent 1px);
+}
+
+/* Radial Glow Gradient */
+.bg-radial-red {
+  background: radial-gradient(circle at 50% 50%, rgba(220, 38, 38, 0.22) 0%, rgba(153, 27, 27, 0.08) 50%, transparent 80%);
+}
+
+@keyframes pulse-glow {
+  0%, 100% {
+    opacity: 0.6;
+    transform: scale(1);
+  }
+  50% {
+    opacity: 0.9;
+    transform: scale(1.08);
+  }
+}
+
+.animate-pulse-glow {
+  animation: pulse-glow 4s infinite ease-in-out;
+}
+
+@keyframes float-slow {
+  0%, 100% {
+    transform: translateY(0px) rotate(0deg);
+  }
+  50% {
+    transform: translateY(-12px) rotate(1deg);
+  }
+}
+
+.animate-float {
+  animation: float-slow 6s ease-in-out infinite;
+}
+
+@keyframes auto-scroll-webpage {
+  0% {
+    transform: translateY(0%);
+  }
+  50% {
+    transform: translateY(-38%);
+  }
+  100% {
+    transform: translateY(0%);
+  }
+}
+
+.animate-web-scroll {
+  animation: auto-scroll-webpage 14s ease-in-out infinite;
+}
+
+.group:hover .animate-web-scroll {
+  animation-play-state: paused;
+}
